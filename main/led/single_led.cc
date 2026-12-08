@@ -1,8 +1,8 @@
-#include "single_led.h"
+#include "led/single_led.h"
 #include "application.h"
 #include <esp_log.h> 
 
-#define TAG "SingleLed"
+#define TAG "singleLed"
 
 #define DEFAULT_BRIGHTNESS 4
 #define HIGH_BRIGHTNESS 16
@@ -11,9 +11,9 @@
 #define BLINK_INFINITE -1
 
 
-SingleLed::SingleLed(gpio_num_t gpio) {
+singleLed::singleLed(gpio_num_t gpio) {
     if (gpio == GPIO_NUM_NC) {
-        ESP_LOGW(TAG, "SingleLed initialized with GPIO_NUM_NC, LED will not function");
+        ESP_LOGW(TAG, "singleLed initialized with GPIO_NUM_NC, LED will not function");
         return;
     }
 
@@ -65,8 +65,9 @@ void SingleLed::TurnOn() {
     
     std::lock_guard<std::mutex> lock(mutex_);
     esp_timer_stop(blink_timer_);
-    for (int i = 0; i < 8; i++ ) {led_strip_set_pixel(led_strip_,}
-
+    for (int i = 0; i < 8; i++ ) {
+        led_strip_set_pixel(led_strip_, i, r_, g_, b_);
+    }
     led_strip_refresh(led_strip_);
 }
 
